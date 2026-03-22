@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Visualizer</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 420px;
+            border-radius: 6px;
+        }
+
+        input, select {
+            width: 95%;
+            padding: 6px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        pre {
+            background: #eee;
+            padding: 10px;
+            min-height: 120px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Network Packet Flow Visualizer</h2>
+
+    <p>Simulates packet flow across network layers with basic routing hops.</p>
+
+    <label>Source IP:</label><br>
+    <input type="text" id="src" placeholder="192.168.1.1"><br><br>
+
+    <label>Destination IP:</label><br>
+    <input type="text" id="dest" placeholder="8.8.8.8"><br><br>
+
+    <label>Protocol:</label><br>
+    <select id="protocol">
+        <option>TCP</option>
+        <option>UDP</option>
+        <option>HTTP</option>
+    </select><br>
+
+    <button onclick="simulate()">Simulate Packet Flow</button>
+
+    <pre id="output"></pre>
+
+</div>
+
+<script>
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function simulate() {
+
+    let src = document.getElementById("src").value;
+    let dest = document.getElementById("dest").value;
+    let protocol = document.getElementById("protocol").value;
+    let output = document.getElementById("output");
+
+    if(src === "" || dest === "") {
+        output.innerText = "Enter both IP addresses first.";
+        return;
+    }
+
+    let ttl = 64;
+    let packetSize = Math.floor(Math.random() * 1000) + 200;
+
+    output.innerText = "Starting...\n";
+    await sleep(500);
+
+    output.innerText += "\nPacket Size: " + packetSize + " bytes";
+    await sleep(400);
+
+    output.innerText += "\nTTL: " + ttl + "\n";
+    await sleep(400);
+
+    output.innerText += "\nApplication Layer -> " + protocol;
+    await sleep(400);
+
+    output.innerText += "\nTransport Layer -> Ports added";
+
+    if(protocol === "TCP") {
+        output.innerText += "\nTCP Handshake: SYN -> SYN-ACK -> ACK";
+    }
+
+    await sleep(500);
+
+    // simulate hops
+    let hops = Math.floor(Math.random() * 3) + 2;
+
+    for(let i = 1; i <= hops; i++) {
+        ttl--;
+        await sleep(600);
+        output.innerText += "\nHop " + i + " -> Router processed (TTL: " + ttl + ")";
+    }
+
+    await sleep(500);
+
+    output.innerText += "\n\nNetwork Layer -> " + src + " to " + dest;
+    output.innerText += "\nData Link Layer -> Frame created";
+    output.innerText += "\nPhysical Layer -> Bits transmitted";
+
+    await sleep(500);
+
+    output.innerText += "\n\nPacket delivered successfully.";
+}
+</script>
+
+</body>
+</html>
+
+//https://github.com/Sriman0121/network-packet-visualizer.git
